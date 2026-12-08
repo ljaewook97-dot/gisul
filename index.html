@@ -145,7 +145,7 @@ textarea{display:block;width:100%;min-height:220px;margin-top:10px;font:inherit;
 .upd{padding:10px 0;border-bottom:1px solid var(--line2)}.upd:last-of-type{border-bottom:0}.upd[data-b]{cursor:pointer}.upd b{font-size:15px}.upd p{margin:3px 0 0;font-size:13.5px;color:var(--sub);line-height:1.55}
 [hidden]{display:none!important}
 </style></head><body>
-<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.4</span></header>
+<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.5</span></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <nav id="tabbar"><button data-go="home"><i>☀︎</i>오늘<span class="bd" id="bd" hidden></span></button><button data-go="list"><i>☰</i>목록</button><button data-go="mock"><i>⏱</i>모의시험</button><button data-go="exam"><i>ⓘ</i>시험 안내</button></nav>
 <div class="rbar"><div><button data-r="0">모름<small>내일 다시</small></button><button data-r="1">애매<small>3일 뒤</small></button><button data-r="2">외움<small id="r2s">1주 뒤</small></button></div></div>
@@ -343,7 +343,18 @@ document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
  else if(x=g('[data-q]')){bundle(view.b,+x.dataset.q)}
  else if(x=g('[data-tab]')){tab=x.dataset.tab;bundle(view.b,view.qi);if(x.classList.contains('nextstep'))scrollTo(0,0)}
  else if(x=g('[data-r]')){rate(view.b.id,+x.dataset.r);const nx=dueList().filter(b=>b!=view.b)[0]||newList()[0];if(nx){tab='study';hide=true;bundle(nx)}else home()}
- else if(g('#back')){clearInterval(mt);clearInterval(wt);view.t=='mock'?home():prev=='list'?list():home()}});
+ else if(g('#back'))goBack()});
+
+/* ---------- 휴대폰 뒤로가기: 한 번 = 앱 안에서 뒤로, 첫 화면에서는 두 번 눌러야 나감 ---------- */
+function goBack(){clearInterval(mt);clearInterval(wt);if(view.t=='b'||view.t=='rest'){prev=='list'?list():home()}else home()}
+let lastBack=0;
+try{history.replaceState({g:0},'');history.pushState({g:1},'')}catch(e){}
+addEventListener('popstate',()=>{
+ const open=['sheet','adm'].find(i=>!$(i).hidden);
+ if(open){open=='adm'&&typeof closeAdmin=='function'?closeAdmin():($(open).hidden=true);history.pushState({g:1},'');return}
+ if(view.t!='home'){goBack();history.pushState({g:1},'');return}
+ if(Date.now()-lastBack<2000){history.back();return}
+ lastBack=Date.now();alertMsg('한 번 더 누르면 나가요');history.pushState({g:1},'')});
 home();
 /* ---------- 접속 승인 (github.io 주소에서만 작동, 법령 뷰어와 같은 승인 서버, 구분 [기술사]) ---------- */
 const URL0="https://script.google.com/macros/s/AKfycbz0L4xw4vzUfsn_TgFKn1h41ANo-Iyy6owntaMn6CWlG_FGMw8nzdK82XwF-_tjNC2H/exec",PRE='[기술사]';
