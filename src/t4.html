@@ -150,7 +150,7 @@ textarea{display:block;width:100%;min-height:220px;margin-top:10px;font:inherit;
 .keys span.glk{cursor:pointer}.keys span.glk.on{background:var(--acc);color:var(--on)}.glb{margin-top:10px;background:var(--surf);border:1.5px solid var(--acc);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.65}.glb b{color:var(--acc-d);margin-right:4px}
 [hidden]{display:none!important}
 </style></head><body>
-<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.7</span></header>
+<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.8</span></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <nav id="tabbar"><button data-go="home"><i>☀︎</i>오늘<span class="bd" id="bd" hidden></span></button><button data-go="list"><i>☰</i>목록</button><button data-go="mock"><i>⏱</i>모의시험</button><button data-go="exam"><i>ⓘ</i>시험 안내</button></nav>
 <div class="rbar"><div><button data-r="0">모름<small>내일 다시</small></button><button data-r="1">애매<small>3일 뒤</small></button><button data-r="2">외움<small id="r2s">1주 뒤</small></button></div></div>
@@ -159,7 +159,7 @@ textarea{display:block;width:100%;min-height:220px;margin-top:10px;font:inherit;
 <script>
 const Q=__Q__,B=__B__,P=__P__,$=i=>document.getElementById(i);
 const MEM={};const store={get(k){try{const v=localStorage.getItem(k);if(v!=null)return v}catch(e){}return k in MEM?MEM[k]:null},set(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/·/g,'\u2060·\u2060');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\S+/g,w=>w.length>=16?w.replace(/·/g,'\u2060·\u200b'):w.replace(/·/g,'\u2060·\u2060'));
 const QI={};Q.forEach(q=>QI[q.r+'-'+q.k+'-'+q.n]=q);
 const lab=i=>{const q=QI[i];return q.r+'회 '+q.k+'교시 '+q.n+'번'};const isTerm=i=>QI[i].k==1;
 const TOPICS=[...new Set(Q.map(q=>q.t))].sort((a,b)=>B.filter(x=>x.topic==b).length-B.filter(x=>x.topic==a).length||Q.filter(q=>q.t==b).length-Q.filter(q=>q.t==a).length);
@@ -259,7 +259,7 @@ function updHTML(n){if(!UPD||!UPD.items||!UPD.items.length)return '';const it=UP
  return `<div class="lbl">새 소식 <span class="r muted" style="font-weight:500">${esc(UPD.updated||'')} 확인</span></div><div class="card" style="padding:6px 16px">${it.map(x=>`<div class="upd" ${x.bundle?`data-b="${esc(x.bundle)}"`:''}><div><span class="${KC[x.kind]||'k1t'}">${esc(x.kind)}</span> <b>${esc(x.title)}</b></div><p>${esc(x.text||'')}${x.bundle?' <span style="color:var(--acc);font-weight:700">묶음 보기 ›</span>':''}</p></div>`).join('')}${UPD.note?`<p class="note">${esc(UPD.note)}</p>`:''}</div>`}
 
 /* ---------- 새 버전 알림: 열 때·돌아올 때·10분마다 확인 ---------- */
-const APPV='1.7';
+const APPV='1.8';
 function verNum(v){return String(v).split('.').map(Number).reduce((a,b)=>a*1000+b,0)}
 function checkVer(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||verNum(d.v)<=verNum(APPV))return;
  let b=$('verbar');if(!b){b=document.createElement('div');b.id='verbar';document.body.appendChild(b)}

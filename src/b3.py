@@ -1,5 +1,6 @@
 import json,shutil
 exec(open('c3.py').read())
+exec(open('c5.py').read())
 exec(open('d3.py').read())
 for x in B:
   if x['id'] in D and D[x['id']][0]['정의']: x['d'],x['gl']=D[x['id']]
