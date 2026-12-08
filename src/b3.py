@@ -1,5 +1,10 @@
 import json,shutil
 exec(open('c3.py').read())
+exec(open('d3.py').read())
+for x in B:
+  if x['id'] in D and D[x['id']][0]['정의']: x['d'],x['gl']=D[x['id']]
+  assert x['d'] and x['gl'],('d 없음',x['id'])
+  assert set(x['gl'])==set(x['keys']),(x['id'],set(x['keys'])^set(x['gl']))
 Q=json.load(open('/home/claude/site/q.json'))
 KM={3:2,5:3,7:4}
 def nid(i):

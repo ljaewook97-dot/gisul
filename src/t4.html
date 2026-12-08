@@ -145,9 +145,12 @@ textarea{display:block;width:100%;min-height:220px;margin-top:10px;font:inherit;
 .upd{padding:10px 0;border-bottom:1px solid var(--line2)}.upd:last-of-type{border-bottom:0}.upd[data-b]{cursor:pointer}.upd b{font-size:15px}.upd p{margin:3px 0 0;font-size:13.5px;color:var(--sub);line-height:1.55}
 #verbar{position:fixed;left:10px;right:10px;top:62px;z-index:7;display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--on);border-radius:16px;padding:12px 14px;box-shadow:0 4px 16px #0003;max-width:660px;margin:0 auto}#verbar div{flex:1}#verbar b{display:block;font-size:15px}#verbar span{font-size:12.5px;opacity:.9}#verbar button{background:var(--on);color:var(--acc);border-radius:10px;padding:8px 12px;font-weight:800;white-space:nowrap}
 #tabbar button.nd i{position:relative}#tabbar button.nd i:after{content:'';position:absolute;top:0;right:-6px;width:8px;height:8px;border-radius:50%;background:var(--r0)}
+.dfn h5,.point h5{margin:0 0 6px;font-size:13px;color:var(--acc)}.dmain{margin:0 0 6px;font-size:16.5px;line-height:1.75;font-weight:500}
+.dfr{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}.dfr span{font-size:13px;font-weight:700;color:var(--acc-d);padding-top:2px}.dfr p{margin:0;font-size:15px;line-height:1.7}
+.keys span.glk{cursor:pointer}.keys span.glk.on{background:var(--acc);color:var(--on)}.glb{margin-top:10px;background:var(--surf);border:1.5px solid var(--acc);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.65}.glb b{color:var(--acc-d);margin-right:4px}
 [hidden]{display:none!important}
 </style></head><body>
-<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.6</span></header>
+<header><button class="back" id="back" aria-label="뒤로">‹</button><div class="ttl" id="ttl">기술사 공부방</div><span class="dday" id="dday"></span><button class="thb" id="thb" aria-label="화면 테마">🎨</button><span class="ver" id="ver">v1.7</span></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <nav id="tabbar"><button data-go="home"><i>☀︎</i>오늘<span class="bd" id="bd" hidden></span></button><button data-go="list"><i>☰</i>목록</button><button data-go="mock"><i>⏱</i>모의시험</button><button data-go="exam"><i>ⓘ</i>시험 안내</button></nav>
 <div class="rbar"><div><button data-r="0">모름<small>내일 다시</small></button><button data-r="1">애매<small>3일 뒤</small></button><button data-r="2">외움<small id="r2s">1주 뒤</small></button></div></div>
@@ -256,7 +259,7 @@ function updHTML(n){if(!UPD||!UPD.items||!UPD.items.length)return '';const it=UP
  return `<div class="lbl">새 소식 <span class="r muted" style="font-weight:500">${esc(UPD.updated||'')} 확인</span></div><div class="card" style="padding:6px 16px">${it.map(x=>`<div class="upd" ${x.bundle?`data-b="${esc(x.bundle)}"`:''}><div><span class="${KC[x.kind]||'k1t'}">${esc(x.kind)}</span> <b>${esc(x.title)}</b></div><p>${esc(x.text||'')}${x.bundle?' <span style="color:var(--acc);font-weight:700">묶음 보기 ›</span>':''}</p></div>`).join('')}${UPD.note?`<p class="note">${esc(UPD.note)}</p>`:''}</div>`}
 
 /* ---------- 새 버전 알림: 열 때·돌아올 때·10분마다 확인 ---------- */
-const APPV='1.6';
+const APPV='1.7';
 function verNum(v){return String(v).split('.').map(Number).reduce((a,b)=>a*1000+b,0)}
 function checkVer(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||verNum(d.v)<=verNum(APPV))return;
  let b=$('verbar');if(!b){b=document.createElement('div');b.id='verbar';document.body.appendChild(b)}
@@ -322,8 +325,9 @@ function bundle(b,qi=0){view={t:'b',b,qi};const qid=b.qs[qi],q=QI[qid],term=isTe
  <div class="card"><div class="meta"><span class="sg2">${esc(stg.n)} · ${pos}/${stg.ids.length}</span><span>${lab(qid)}</span><span class="${term?'k1':'k2'}">${term?'용어 10점 · 1쪽':'논술 25점 · 3쪽'}</span></div><div class="q">${esc(q.q)}</div>
  ${b.qs.length>1?`<div class="chips-t">같은 내용으로 풀리는 기출</div><div class="chips">${b.qs.map((x,i)=>`<button data-q="${i}" class="${i==qi?'on':''}">${QI[x].r}회 ${isTerm(x)?'용어':'논술'}</button>`).join('')}</div>`:''}</div>`;
  if(tab=='study'){
+  if(b.d){const D=b.d,row=(k,v)=>v?`<div class="dfr"><span>${k}</span><p>${hl(v,'k')}</p></div>`:'';h+=`<div class="card dfn"><h5>용어 정리</h5><p class="dmain">${hl(D.정의,'k')}</p>${row('도입 배경',D.배경)}${row('법적 근거',D.근거)}${row('구조·절차',D.구조)}${row('비슷한 개념',D.비교)}${row('시사점',D.시사점)}</div>`}
   h+=`<div class="card point"><h5>출제 포인트</h5>${b.point.split(/(?<=[.。])\s+/).map(x=>`<p>${hl(x,'k')}</p>`).join('')}</div>
-  <div class="lbl">핵심 키워드</div><div class="keys">${b.keys.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+  <div class="lbl">핵심 키워드 ${b.gl?'<span class="r muted" style="font-weight:500">눌러서 뜻 보기</span>':''}</div><div class="keys">${b.keys.map(k=>`<span ${b.gl&&b.gl[k]?`data-gl="${esc(k)}" class="glk"`:''}>${esc(k)}</span>`).join('')}</div><div id="glx"></div>
   <div class="lbl">답안 뼈대 <button class="tg r" id="hd">${hide?'모두 펼치기':'모두 가리기'}</button></div>
   <p class="muted" style="margin:-2px 6px 10px;font-size:13px">제목만 보고 내용을 떠올린 뒤, 눌러서 맞춰보세요.</p>`;
   b.sec.forEach((s,i)=>{h+=`<div class="sec ${hide?'hid':''}"><div class="sh"><span class="num">${i+1}</span><div class="t">${esc(s.h)}${s.o||s.c?'<br>':''}${s.o?'<em class="o">논술에서</em>':''}${s.c?'<em class="c">정리안 · 교재와 비교</em>':''}</div><span class="tap">${hide?'보기':'접기'}</span></div><div class="sb"><ul class="it">${items(s.li)}</ul>${b.fig&&b.fig.at==i?fig(b.fig):''}</div></div>`});
@@ -332,8 +336,8 @@ function bundle(b,qi=0){view={t:'b',b,qi};const qid=b.qs[qi],q=QI[qid],term=isTe
  else if(tab=='write'){h+=writeHTML(b,qid,term)}
  else{const secs=b.sec.map((s,i)=>[s,i]).filter(([s])=>!(term&&s.o));
   h+=`<div class="card"><p class="guide" style="margin:0">${term?'용어(10점)는 <b>1쪽 안</b>. 개념 → 핵심 내용 → 그림 1개 순서로 쓰고, 논술 전용 항목은 뺐습니다.':'논술(25점)은 <b>3쪽 내외</b>. 개요 0.5쪽 → 본문 2쪽(그림 포함) → 문제점·개선 0.5쪽 → "끝."'} 실제로는 각 줄을 조금 더 풀어 씁니다.</p></div>
-  <div class="paper"><div class="pq">${esc(q.q)}</div>`;
-  secs.forEach(([s,i],n)=>{h+=`<div class="ph">${n+1}. ${esc(s.h)}</div>${paperItems(s.li)}`;if(b.fig&&b.fig.at==i)h+=fig(b.fig)});
+  <div class="paper"><div class="pq">${esc(q.q)}</div>`;if(b.d){const D=b.d;h+=`<div class="ph">1. 개요</div><div class="pl"><b>정의</b>: ${hl(D.정의,'')}</div>${D.배경?`<div class="pl"><b>도입 배경</b>: ${hl(D.배경,'')}</div>`:''}${D.근거?`<div class="pl"><b>근거</b>: ${hl(D.근거,'')}</div>`:''}`}
+  const off=b.d?1:0,secs2=b.d?secs.filter(([s])=>!/^개념/.test(s.h)):secs;secs2.forEach(([s,i],n)=>{h+=`<div class="ph">${n+1+off}. ${esc(s.h)}</div>${paperItems(s.li)}`;if(b.fig&&b.fig.at==i)h+=fig(b.fig)});if(b.d&&b.d.시사점)h+=`<div class="ph">${secs2.length+1+off}. 시사점</div><div class="pl">${hl(b.d.시사점,'')}</div>`;
   h+=`<div class="end">끝.</div></div><div class="card" style="margin-top:12px;text-align:center"><p class="how" style="margin:0">다 봤으면 <b>아래 버튼</b>으로 얼마나 기억났는지 눌러주세요.<br>누르면 다음 묶음으로 넘어갑니다.</p></div>`}
  $('main').innerHTML=h;
  document.querySelectorAll('.rbar button').forEach(x=>x.classList.toggle('on',!!R[b.id]&&R[b.id].r==+x.dataset.r));$('r2s').textContent=nextGap(b.id);
@@ -353,6 +357,7 @@ document.addEventListener('click',e=>{const g=s=>e.target.closest(s);let x;
  else if(x=g('[data-sq]')){prev='list';stageQ(x.dataset.sq)}
  else if(x=g('[data-t]')){openTopic=openTopic==x.dataset.t?'':x.dataset.t;view.t=='list'?list():$('side').innerHTML=`<div class="card" style="padding:6px 14px">${listHTML()}</div>`}
  else if(x=g('[data-rest]')){prev=view.t=='b'?'list':view.t;rest(x.dataset.rest)}
+ else if(x=g('[data-gl]')){const k=x.dataset.gl,on=x.classList.contains('on');document.querySelectorAll('[data-gl]').forEach(e=>e.classList.remove('on'));$('glx').innerHTML=on?'':`<div class="glb"><b>${esc(k)}</b> ${esc(view.b.gl[k])}</div>`;if(!on)x.classList.add('on')}
  else if(x=g('[data-q]')){bundle(view.b,+x.dataset.q)}
  else if(x=g('[data-tab]')){tab=x.dataset.tab;bundle(view.b,view.qi);if(x.classList.contains('nextstep'))scrollTo(0,0)}
  else if(x=g('[data-r]')){rate(view.b.id,+x.dataset.r);const nx=dueList().filter(b=>b!=view.b)[0]||newList()[0];if(nx){tab='study';hide=true;bundle(nx)}else home()}
