@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>딸깍 달력 열기</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #17201c; --soft: #56615b; --accent: #1b6a4c; --on: #fff }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171a19; --ink: #f1f4f2; --soft: #aeb8b2; --accent: #86d3af; --on: #10231b } }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; box-sizing: border-box; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; text-align: center; word-break: keep-all }
+  a { display: block; padding: 14px 28px; border-radius: 999px; background: var(--accent); color: var(--on); font-weight: 700; text-decoration: none }
+  p { margin: 0; color: var(--soft); font-size: 14px }
+</style>
+</head>
+<body>
+<a id="open" href="#">딸깍 달력에서 열기</a>
+<p>자동으로 열리지 않으면 버튼을 누르세요.</p>
+<script>
+  // 날짜(YYYY-MM-DD)만 받아 딸깍 달력 앱을 연다. 일정 제목이나 내용은 주소에 들어가지 않는다.
+  const q = new URLSearchParams(location.search).get("d") || "";
+  const now = new Date(), pad = n => String(n).padStart(2, "0");
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  const link = "intent://day/" + day + "#Intent;scheme=ddcal;package=kr.ddalkkak.cal;end";
+  document.getElementById("open").href = link;
+  location.replace(link);
+</script>
+</body>
+</html>
